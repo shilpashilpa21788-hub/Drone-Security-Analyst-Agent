@@ -1,6 +1,9 @@
 
 from datetime import datetime
-import winsound
+import platform
+
+if platform.system() == "Windows":
+    import winsound
 
 def generate_alert(object_name):
 
