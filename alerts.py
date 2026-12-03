@@ -1,0 +1,19 @@
+
+from datetime import datetime
+import winsound
+
+def generate_alert(object_name):
+
+    print("\n===== DRONE SECURITY ALERT =====")
+    print("Object Detected:", object_name)
+    print("Time:", datetime.now().strftime("%H:%M:%S"))
+    print("Status: DETECTED")
+
+    # Play warning sound
+    winsound.Beep(1000, 700)
+
+    return True
+
+
+if __name__ == "__main__":
+    generate_alert("Person")

@@ -1,0 +1,69 @@
+Drone Security Analyst Agent
+FlytBase AI Engineer Assignment - Project Report
+1. Abstract
+This project is a prototype security-monitoring pipeline that combines webcam video, simulated drone telemetry, YOLO
+object detection, BLIP image captioning, SQLite storage, rule-based checks, and a local language-model agent. It
+supports searchable event and frame records and follow-up questions grounded in the stored context.
+2. Objectives
+• Detect and label objects in video frames.
+• Associate detections with timestamp and simulated location and altitude metadata.
+• Generate an audible alert when a person is detected.
+• Create natural-language frame captions and index frames for keyword search.
+• Apply a predefined rule to flag person detections during midnight hours.
+• Provide AI-generated security summaries and follow-up question answering.
+3. Technologies Used
+• Python 3.12 for application logic.
+• OpenCV for webcam capture and frame handling.
+• Ultralytics YOLO11n for object detection.
+• BLIP image-captioning model through Hugging Face Transformers.
+• SQLite for detection-event and video-frame records.
+• LangChain integration with Ollama running the local llama3.2:1b model.
+• PowerShell and Visual Studio Code for development and execution.
+4. System Architecture
+Webcam frames are captured by OpenCV and passed to YOLO for object detection. Person detections trigger a local
+sound alert. Detection events, timestamps, confidence scores, and simulated telemetry context are stored in SQLite.
+Periodically, BLIP generates a caption for a frame; the image path, caption, detected objects, and telemetry context are
+stored in a separate frame-index table. Search utilities query both record types. A security-rule module checks person
+detections against the configured midnight time window. The LangChain agent uses the local Ollama model to
+summarize the available context and answer operator questions.
+5. Implementation
+• Video monitoring: OpenCV reads frames from the local webcam.
+• Object detection: YOLO11n detects objects and returns labels and confidence scores.
+• Alerts: A sound alert is generated when a person is detected.
+• Telemetry: The prototype attaches simulated values such as Main Gate and 25 metres.
+• Image captioning: BLIP generates a short description of selected frames.
+• Database: SQLite stores detection events and indexed frame metadata.
+• Search: Cross-domain search retrieves matching event and frame records.
+• AI analysis: LangChain and Ollama generate a summary and answer follow-up questions.
+6. Testing and Observed Results
+• The main monitoring program was run successfully using the local webcam.
+• YOLO detections and person-triggered sound alerts were observed.
+• Detection records were saved to SQLite.
+• BLIP generated frame captions and the frame-indexing process completed; a test run indexed 14 frames.
+• Cross-domain search for 'person' returned both detection records and indexed video frames.
+• The midnight rule's simulated test timestamp (00:30) triggered the expected rule result.
+• The local security agent generated an analysis using stored records.
+• The follow-up Q&A; test answered questions about detected objects and midnight person detections.
+• All Python files passed a py_compile syntax check.
+7. Assumptions and Limitations
+• The project is a software prototype; it does not connect to a physical drone.
+• Location (Main Gate) and altitude (25 metres) are simulated telemetry values.
+• Video input in the tested setup comes from a local webcam.
+• Object detection and image captions can be inaccurate, especially under poor lighting or with low confidence.
+• The midnight test uses a simulated timestamp; it does not prove that a real midnight event occurred.
+• AI-generated summaries and answers may omit or misinterpret information and require operator verification.
+• Object detection alone does not establish a person's intent or that an activity is suspicious.
+8. Future Improvements
+• Integrate a real drone telemetry feed and timestamp synchronization.
+• Evaluate detection accuracy on representative aerial video and tune confidence thresholds.
+• Add configurable rules, alert prioritization, and operator feedback.
+• Build a dashboard for event review, frame playback, and search.
+• Expand automated tests and evaluate AI answers against labelled test questions.
+9. AI Assistance Disclosure
+AI assistance was used during development for explanation, debugging support, code guidance, documentation drafting,
+and test planning. The project was run locally and the reported observations are based on the user's test outputs. The
+developer should review all code, results, and documentation before submission.
+10. Conclusion
+The prototype demonstrates an end-to-end workflow connecting video-based object detection, simulated telemetry, event
+and frame storage, searchable records, rule-based alerting, and local language-model analysis. It provides a foundation
+for further validation with real drone telemetry, representative video, and human-reviewed security workflows.+
